@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.sentinel.agent</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/bin/sentinel-agent</string>
+		<string>--socket</string>
+		<string>/tmp/sentinel.sock</string>
+		<string>--db</string>
+		<string>/tmp/sentinel_audit.db</string>
+		<string>--metrics-addr</string>
+		<string>127.0.0.1:9109</string>
+		<string>--dry-run=true</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>/tmp/sentinel-agent.log</string>
+	<key>StandardErrorPath</key>
+	<string>/tmp/sentinel-agent.err.log</string>
+</dict>
+</plist>

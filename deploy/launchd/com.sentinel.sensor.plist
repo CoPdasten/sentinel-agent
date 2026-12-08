@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.sentinel.sensor</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>i=0; while [ ! -S /tmp/sentinel.sock ] &amp;&amp; [ $i -lt 50 ]; do sleep 0.2; i=$((i+1)); done; exec /usr/local/bin/sentinel-sensor --socket /tmp/sentinel.sock --live --enforce pfctl --ban-ttl-sec 3600 --ban-state /tmp/sentinel_active_bans.json</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>/tmp/sentinel-sensor.log</string>
+	<key>StandardErrorPath</key>
+	<string>/tmp/sentinel-sensor.err.log</string>
+</dict>
+</plist>

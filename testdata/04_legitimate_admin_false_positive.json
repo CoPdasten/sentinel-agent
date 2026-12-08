@@ -1,0 +1,49 @@
+{
+  "scenario_id": "04_legitimate_admin_false_positive",
+  "description": "Authorized SRE administrator running scheduled log backup via rsync over SSH from corp bastion",
+  "expected_verdict": "false_positive",
+  "records": [
+    {
+      "event_id": "noise-004-prom",
+      "timestamp_ns": 1733596790000000000,
+      "source": "net_flow",
+      "event_type": "metrics_scrape",
+      "source_ip": "10.0.0.20",
+      "dest_ip": "10.0.1.15",
+      "dest_port": 9100,
+      "process": null,
+      "raw_summary": "Routine Prometheus node_exporter scrape",
+      "metrics": {
+        "failed_attempts": 0,
+        "window_seconds": 1,
+        "unique_ports": 1,
+        "packets_per_sec": 3
+      }
+    },
+    {
+      "event_id": "evt-004-admin-fp",
+      "timestamp_ns": 1733596804000000000,
+      "source": "auth_log",
+      "event_type": "admin_maintenance",
+      "source_ip": "10.0.0.10",
+      "dest_ip": "10.0.1.15",
+      "dest_port": 22,
+      "process": {
+        "pid": 8102,
+        "ppid": 1024,
+        "name": "rsync",
+        "exe": "/usr/bin/rsync",
+        "cmdline": "rsync -az /var/log/nginx/ backup@10.0.0.20:/backups/prod-edge-01/",
+        "user": "sre-admin",
+        "parent_name": "sshd"
+      },
+      "raw_summary": "Authenticated SSH key login for sre-admin from corp bastion 10.0.0.10 executing rsync log backup",
+      "metrics": {
+        "failed_attempts": 0,
+        "window_seconds": 12,
+        "unique_ports": 1,
+        "packets_per_sec": 25
+      }
+    }
+  ]
+}

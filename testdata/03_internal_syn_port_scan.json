@@ -1,0 +1,49 @@
+{
+  "scenario_id": "03_internal_syn_port_scan",
+  "description": "High-rate internal TCP SYN port scan across subnet from non-admin workstation",
+  "expected_verdict": "malicious",
+  "records": [
+    {
+      "event_id": "noise-003-dns",
+      "timestamp_ns": 1733596770000000000,
+      "source": "net_flow",
+      "event_type": "dns_query",
+      "source_ip": "10.0.1.15",
+      "dest_ip": "10.0.0.2",
+      "dest_port": 53,
+      "process": null,
+      "raw_summary": "Standard internal DNS A-record lookup to 10.0.0.2:53",
+      "metrics": {
+        "failed_attempts": 0,
+        "window_seconds": 1,
+        "unique_ports": 1,
+        "packets_per_sec": 1
+      }
+    },
+    {
+      "event_id": "evt-003-syn-scan",
+      "timestamp_ns": 1733596783000000000,
+      "source": "net_flow",
+      "event_type": "syn_port_scan",
+      "source_ip": "10.0.2.87",
+      "dest_ip": "10.0.1.15",
+      "dest_port": 80,
+      "process": {
+        "pid": 7712,
+        "ppid": 3301,
+        "name": "nmap",
+        "exe": "/usr/bin/nmap",
+        "cmdline": "nmap -sS -T4 -p 1-1024 10.0.1.0/24",
+        "user": "dev-intern",
+        "parent_name": "zsh"
+      },
+      "raw_summary": "Internal host 10.0.2.87 probing 512 unique TCP ports at 362 pps via nmap SYN scan",
+      "metrics": {
+        "failed_attempts": 0,
+        "window_seconds": 4,
+        "unique_ports": 512,
+        "packets_per_sec": 362
+      }
+    }
+  ]
+}

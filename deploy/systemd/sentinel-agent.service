@@ -1,0 +1,16 @@
+[Unit]
+Description=Sentinel-Agent Go Incident Response Orchestrator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+StateDirectory=sentinel-agent
+ExecStart=/usr/local/bin/sentinel-agent --socket /tmp/sentinel.sock --db /var/lib/sentinel-agent/sentinel_audit.db --metrics-addr 127.0.0.1:9109 --dry-run=true
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=false
+
+[Install]
+WantedBy=multi-user.target

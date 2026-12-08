@@ -1,0 +1,17 @@
+[Unit]
+Description=Sentinel-Sensor Rust Telemetry Triage & Reflex Executor
+After=sentinel-agent.service
+Requires=sentinel-agent.service
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 50); do [ -S /tmp/sentinel.sock ] && exit 0; sleep 0.2; done; exit 1'
+ExecStart=/usr/local/bin/sentinel-sensor --socket /tmp/sentinel.sock --live --enforce auto --ban-ttl-sec 3600 --ban-state /var/lib/sentinel-agent/active_bans.json
+Restart=on-failure
+RestartSec=3
+AmbientCapabilities=CAP_NET_ADMIN CAP_KILL
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_KILL
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+# Rust build artifacts
+target/
+**/*.rs.bk
+
+# Go binaries
+**/bin/
+
+# Runtime SQLite databases, sockets, ban states, and logs
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sock
+*active_bans.json*
+*.log
+*.tmp
+
+# OS / Editor / Secrets
+.DS_Store
+.env
+.env.*
+.vscode/
+.idea/
